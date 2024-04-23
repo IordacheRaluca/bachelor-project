@@ -3,7 +3,7 @@ import Data.Map (Map)
 import Data.Map qualified as Map
 import Text.Read (readMaybe)
 
-data Expr = Var String          -- Variabile
+data Expr = Var String         -- Variabile
           | App String [Expr]  -- Aplicatii de functii
     deriving (Show, Eq)
 
@@ -89,9 +89,7 @@ isTermCorrect (App f [arg1, arg2]) symTable =
 -- converteste o expresie intr-un string
 exprToString :: Expr -> String
 exprToString (Var x) = x
-exprToString (App f args)
-    | null args = f
-    | otherwise = f ++ "(" ++ intercalate ", " (map exprToString args) ++ ")"
+exprToString (App f args) = f -- nu conteaza ce argumente are f
 
 main :: IO ()
 main = do

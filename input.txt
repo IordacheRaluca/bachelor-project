@@ -1,0 +1,22 @@
+module SYNTAX 
+  sort Nat;
+  sort List;
+
+  decl nil : List;
+  decl cons : Nat -> List -> List;
+
+  decl zero : Nat;
+  decl succ : Nat -> Nat;
+  decl plus : Nat -> Nat -> Nat;
+
+end
+
+module COMPUTE
+  imports SYNTAX;
+
+  var m : Nat;
+  var n : Nat;
+
+  rule [zeroplusn]: plus zero n     => n ;
+  rule [succplusn]: plus (succ m) n => succ (plus m n) ;
+endmodule

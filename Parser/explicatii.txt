@@ -1,6 +1,6 @@
 -> reader.hs citeste din input.txt si genereaza doua fisiere, Compute.hs si Syntax.hs, care contin "traducerea" in limbaj haskell a informatiilor din input.txt;
 -> reader.hs mai genereaza inca un fisier, ruleToRewrite.txt, care contine expresia pe care vrem sa aplicam regulile;
--> AplicareReguli.hs se foloseste de modulele Compute, Syntax si Unificare si aplica regulile potrivite pe expresia din ruleToRewrite.txt si afiseaza in terminal rezultatul;
+-> AplicareReguli.hs se foloseste de modulele Compute, Syntax si Unificare si aplica regulile potrivite pe expresia din ruleToRewrite.txt si afiseaza in terminal rezultatul; (vezi https://github.com/IordacheRaluca/Licenta/blob/master/Parser/rezultatulDupaAplicareaRegulilor.txt)
 -> Unificare.hs contine 3 functii ce se ocupa de unificarea a doua expresii si returneaza substitutia obtinuta, daca exista una;
 
 Cum rulam?

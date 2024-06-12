@@ -1,0 +1,71 @@
+la fiecare apel al functiei main din "AplicareReguli.hs" am modificat "ruleToRewrite.txt" astfel:
+
+---------------------------------------------- apelul 1 ------------------------------------------------------
+"ruleToRewrite.txt": plus succ succ zero succ zero
+output-ul:
+
+Expresia este: App plus [App succ [App succ [App zero []]], App succ [App zero []]]
+Tablelul de reguli este:
+---------------------
+Regula succplusn: App plus [App succ [Var m], Var n] => App succ [App plus [Var m, Var n]]
+Regula zeroplusn: App plus [App zero [], Var n] => Var n
+---------------------
+Aplicarea regulilor:
+Aplicarea regulilor pe: App plus [App succ [App succ [App zero []]], App succ [App zero []]]
+Regula succplusn:       App plus [App succ [Var m], Var n] => App succ [App plus [Var m, Var n]]
+Substitutia sigma: Var m := App succ [App zero []],
+                   Var n := App succ [App zero []]
+Expresia rezultata: App succ [App plus [App succ [App zero []], App succ [App zero []]]]
+Aplicarea regulilor pe: App succ [App plus [App succ [App zero []], App succ [App zero []]]]
+Nu s-au mai gasit alte reguli aplicabile.
+
+---------------------------------------------- apelul 2 ------------------------------------------------------
+"ruleToRewrite.txt": plus succ zero succ zero
+output-ul:
+
+Expresia este: App plus [App succ [App zero []], App succ [App zero []]]
+Tablelul de reguli este:
+---------------------
+Regula succplusn: App plus [App succ [Var m], Var n] => App succ [App plus [Var m, Var n]]
+Regula zeroplusn: App plus [App zero [], Var n] => Var n
+---------------------
+Aplicarea regulilor:
+Aplicarea regulilor pe: App plus [App succ [App zero []], App succ [App zero []]]
+Regula succplusn:       App plus [App succ [Var m], Var n] => App succ [App plus [Var m, Var n]]
+Substitutia sigma: Var m := App zero [],
+                   Var n := App succ [App zero []]
+Expresia rezultata: App succ [App plus [App zero [], App succ [App zero []]]]
+Aplicarea regulilor pe: App succ [App plus [App zero [], App succ [App zero []]]]
+Nu s-au mai gasit alte reguli aplicabile.
+
+----------------------------------------------- apelul 3 -----------------------------------------------------
+"ruleToRewrite.txt": plus zero succ zero
+output-ul:
+
+Expresia este: App plus [App zero [], App succ [App zero []]]
+Tablelul de reguli este:
+---------------------
+Regula succplusn: App plus [App succ [Var m], Var n] => App succ [App plus [Var m, Var n]]
+Regula zeroplusn: App plus [App zero [], Var n] => Var n
+---------------------
+Aplicarea regulilor:
+Aplicarea regulilor pe: App plus [App zero [], App succ [App zero []]]
+Regula zeroplusn:       App plus [App zero [], Var n] => Var n
+Substitutia sigma: Var n := App succ [App zero []]
+Expresia rezultata: App succ [App zero []]
+Aplicarea regulilor pe: App succ [App zero []]
+Nu s-au mai gasit alte reguli aplicabile.
+
+----------------------------------------------- apelul 4 -----------------------------------------------------
+"ruleToRewrite.txt": succ zero
+output-ul:
+
+Expresia este: App succ [App zero []]
+Tablelul de reguli este:
+---------------------
+Regula succplusn: App plus [App succ [Var m], Var n] => App succ [App plus [Var m, Var n]]
+Regula zeroplusn: App plus [App zero [], Var n] => Var n
+---------------------
+Aplicarea regulilor:
+Aplicarea regulilor pe: App succ [App zero []]
+Nu s-au mai gasit alte reguli aplicabile.

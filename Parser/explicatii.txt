@@ -6,7 +6,7 @@
 -> Main.hs contine functia main care afiseaza output-ul final si, la alegere, toti pasii intermediari;
 
 Cum rulam?
-Deschidem in fisierul care contine: 
+Deschidem fisierul care contine: 
     -> input.txt
     -> reader.hs
     -> Unificare.hs

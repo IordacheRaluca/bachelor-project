@@ -3,15 +3,17 @@
 -> AplicareReguli.hs se foloseste de modulele Compute, Syntax si Unificare si aplica regulile potrivite pe expresia din ruleToRewrite.txt si afiseaza in terminal rezultatul; (vezi https://github.com/IordacheRaluca/Licenta/blob/master/Parser/rezultatulDupaAplicareaRegulilor.txt)
 -> Unificare.hs contine 3 functii ce se ocupa de unificarea a doua expresii si returneaza substitutia obtinuta, daca exista una;
 
+-> Main.hs contine functia main care afiseaza output-ul final si, la alegere, toti pasii intermediari;
+
 Cum rulam?
-Deschidem modulul GHCi in fisierul care contine: 
+Deschidem in fisierul care contine: 
     -> input.txt
     -> reader.hs
     -> Unificare.hs
     -> AplicareReguli.hs
+    -> Main.hs
 
-ghci> :l reader.hs
-ghci> main
-ghci> :l AplicareReguli.hs
-ghci> main
-
+-> ghc -o exec Main.hs
+-> ./exec ruleToRewrite.txt 
+            sau
+-> ./exec ruleToRewrite.txt --debug
